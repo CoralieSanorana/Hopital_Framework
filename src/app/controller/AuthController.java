@@ -3,7 +3,7 @@ package app.controller;
 import app.dao.HopitalDao;
 import app.model.Utilisateur;
 import main.com.annotation.*;
-import main.com.util.ModelAndView;
+import main.com.model.ModelAndView;
 
 import javax.servlet.http.HttpSession;
 

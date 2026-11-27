@@ -4,7 +4,7 @@
 <body>
     <h2>Fiche Médicale : ${patient.nom} ${patient.prenom}</h2>
     <p>
-        <img src="/cdn/patients/${patient.id}/qrcode/${patient.id}-qrcode.jpg" 
+        <img src="${qrcode}/patients/${patient.id}/qrcode/${patient.id}-qrcode.jpg" 
         alt="QR Code ${patient.matricule}" 
         width="200" height="200">
     </p>

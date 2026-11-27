@@ -3,7 +3,8 @@ package app.controller;
 import app.dao.HopitalDao;
 import app.model.Patient;
 import main.com.annotation.*;
-import main.com.util.ModelAndView;
+import main.com.model.ModelAndView;
+
 import java.util.List;
 import java.sql.Date;
 
@@ -11,6 +12,7 @@ import java.sql.Date;
 public class PatientController {
 
     private final HopitalDao dao = new HopitalDao();
+    private String url_qrcode = "http://127.0.0.1:8001";
 
     // 1. Liste des patients
     @UrlMapping("/patients")
@@ -69,6 +71,7 @@ public class PatientController {
         ModelAndView mv = new ModelAndView();
         mv.setUrl("patient/fiche");
         mv.setAttribute("patient", dao.findPatientById(id));
+        mv.setAttribute("qrcode", url_qrcode);
         return mv;
     }
 
@@ -89,5 +92,12 @@ public class PatientController {
     @RestAPI
     public List<Patient> findAll() throws Exception {
         return dao.findAllPatients();
+    }
+
+    // Recuperer un seul patient en JSON (pour le serveur PHP)
+    @UrlMapping(value = "/api/patients/detail", method = "GET")
+    @RestAPI
+    public Patient findByIdApi(int id) throws Exception {
+        return dao.findPatientById(id);
     }
 }
