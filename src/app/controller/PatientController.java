@@ -4,6 +4,7 @@ import app.dao.HopitalDao;
 import app.model.Patient;
 import main.com.annotation.*;
 import main.com.model.ModelAndView;
+import app.services.QRCode;
 
 import java.util.List;
 import java.sql.Date;
@@ -12,6 +13,7 @@ import java.sql.Date;
 public class PatientController {
 
     private final HopitalDao dao = new HopitalDao();
+    private final QRCode qrcode = new QRCode();
     private String url_qrcode = "http://127.0.0.1:8001";
 
     // 1. Liste des patients
@@ -80,6 +82,7 @@ public class PatientController {
     @Autorisation("ADMIN")
     public ModelAndView supprimer(int id) throws Exception {
         dao.deletePatient(id);
+        boolean supqr = qrcode.supprimerQrCodePatient(id);
         ModelAndView mv = new ModelAndView();
         mv.setUrl("patient/liste");
         mv.setAttribute("patients", dao.findAllPatients());
