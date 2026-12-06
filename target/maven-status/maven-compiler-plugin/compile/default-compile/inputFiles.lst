@@ -5,6 +5,7 @@ D:\ITU\S5\Mr_Naina\Sprint_S5\Hopital_Framework\src\main\java\app\db\DBConnection
 D:\ITU\S5\Mr_Naina\Sprint_S5\Hopital_Framework\src\main\java\app\model\Utilisateur.java
 D:\ITU\S5\Mr_Naina\Sprint_S5\Hopital_Framework\src\main\java\app\services\PatientService.java
 D:\ITU\S5\Mr_Naina\Sprint_S5\Hopital_Framework\src\main\java\app\services\QRCode.java
+D:\ITU\S5\Mr_Naina\Sprint_S5\Hopital_Framework\src\main\java\app\services\RabbitMQProducerService.java
 D:\ITU\S5\Mr_Naina\Sprint_S5\Hopital_Framework\src\main\java\app\repository\UtilisateurRepository.java
 D:\ITU\S5\Mr_Naina\Sprint_S5\Hopital_Framework\src\main\java\app\model\Patient.java
 D:\ITU\S5\Mr_Naina\Sprint_S5\Hopital_Framework\src\main\java\app\model\Role.java
