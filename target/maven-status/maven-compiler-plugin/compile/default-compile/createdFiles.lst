@@ -1,9 +1,10 @@
 app\controller\AuthController.class
 app\controller\PatientController.class
 app\model\Utilisateur.class
+app\services\QRCode.class
+app\services\RabbitMQProducerService.class
 app\model\Patient.class
 app\model\Role.class
-app\services\QRCode.class
 app\services\UtilisateurService.class
 app\repository\PatientRepository.class
 app\services\PatientService.class

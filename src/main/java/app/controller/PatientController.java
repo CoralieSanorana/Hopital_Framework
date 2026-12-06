@@ -3,6 +3,7 @@ package app.controller;
 import app.model.Patient;
 import app.services.PatientService;
 import app.services.QRCode;
+import app.services.RabbitMQProducerService;
 
 import main.com.util.SpringContextHolder;
 import main.com.annotation.*;
@@ -16,6 +17,7 @@ public class PatientController {
     private final PatientService patientService = SpringContextHolder.getBean(PatientService.class);
     private final QRCode qrcode = new QRCode();
     private String url_qrcode = "http://127.0.0.1:8001";
+    private final RabbitMQProducerService rabbitProducer = new RabbitMQProducerService();
 
     // 1. Liste des patients
     @UrlMapping("/patients")
@@ -52,16 +54,27 @@ public class PatientController {
     @UrlMapping(value = "/patients/enregistrer", method = "POST")
     @Autorisation("ADMIN")
     public ModelAndView enregistrer(Patient p) throws Exception {
+        String message = "Dossier patient enregistré.";
+
         if (p.getId() > 0) {
             patientService.updatePatient(p);
         } else {
-            patientService.savePatient(p);
+            Patient savedPatient = patientService.savePatient(p);
+            
+            if (savedPatient != null && savedPatient.getId() > 0) {
+                try{
+                    rabbitProducer.envoyerMessageCreationPatient(savedPatient.getId());
+                } catch (Exception e) {
+                    e.printStackTrace();
+                    message = "Dossier patient enregistré (file d'attente QR code à réessayer).";
+                }
+            }
         }
 
         ModelAndView mv = new ModelAndView();
         mv.setUrl("patient/liste");
         mv.setAttribute("patients", patientService.findAllPatients());
-        mv.setAttribute("message", "Dossier patient enregistré.");
+        mv.setAttribute("message", message);
         return mv;
     }
 
