@@ -1,8 +1,12 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<%@ page import="java.util.List" %>
 <%@ page import="app.model.Patient" %>
+<%@ page import="app.model.Consultation" %>
 <%
     Patient patient = (Patient) request.getAttribute("patient");
     String qrcodeBaseUrl = (String) request.getAttribute("qrcode");
+    @SuppressWarnings("unchecked")
+    List<Consultation> consultations = (List<Consultation>) request.getAttribute("consultations");
     String ctx = request.getContextPath();
 %>
 <!DOCTYPE html>
@@ -185,6 +189,10 @@
             font-weight: 600;
             text-transform: uppercase;
             letter-spacing: 0.04em;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
         }
 
         .card-body {
@@ -211,6 +219,62 @@
             width: 38%;
             font-weight: 600;
             color: var(--texte-gris);
+        }
+
+        .history-table th {
+            text-align: left;
+            padding: 10px 8px;
+            border-bottom: 2px solid var(--bordure);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            color: var(--texte-gris);
+        }
+
+        .history-table td {
+            padding: 11px 8px;
+            font-size: 0.89rem;
+            vertical-align: top;
+        }
+
+        .history-table tbody tr:hover {
+            background-color: #f8fafc;
+        }
+
+        .badge-id {
+            font-weight: 700;
+            color: var(--bleu-fonce);
+            background-color: var(--bleu-clair);
+            padding: 3px 7px;
+            border-radius: 6px;
+            font-size: 0.82rem;
+            white-space: nowrap;
+        }
+
+        .mini-link {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-decoration: none;
+            background-color: var(--bleu-clair);
+            color: var(--bleu-fonce);
+            margin-right: 4px;
+        }
+
+        .mini-link:hover {
+            background-color: var(--bleu-principal);
+            color: var(--blanc);
+        }
+
+        .mini-link-ord {
+            background-color: var(--vert-fond);
+            color: #047857;
+        }
+
+        .mini-link-ord:hover {
+            background-color: var(--vert-medical);
+            color: var(--blanc);
         }
 
         .matricule-code {
@@ -317,7 +381,7 @@
                 background-color: var(--blanc);
                 padding: 0;
             }
-            .nav-actions {
+            .nav-actions, .mini-link {
                 display: none;
             }
             .card, .header-bar {
@@ -339,7 +403,7 @@
                 <h2>Fiche Patient</h2>
                 <% if (patient != null) { %>
                     <div class="subtitle">
-                        Dossier #<%= patient.getId() %> — <strong><%= patient.getNom() %></strong> <%= patient.getPrenom() %>
+                        Dossier #<%= patient.getId() %> - <strong><%= patient.getNom() %></strong> <%= patient.getPrenom() %>
                     </div>
                 <% } %>
             </div>
@@ -348,6 +412,7 @@
         <div class="nav-actions">
             <a href="<%= ctx %>/patients" class="btn btn-back">← Liste des patients</a>
             <% if (patient != null) { %>
+                <a href="<%= ctx %>/consultations/nouveau" class="btn btn-edit">+ Nouvelle consultation</a>
                 <a href="<%= ctx %>/patients/editer?id=<%= patient.getId() %>" class="btn btn-edit">Modifier</a>
                 <button type="button" class="btn btn-print" onclick="window.print()">Imprimer</button>
                 <form action="<%= ctx %>/patients/supprimer" method="post" style="display:inline;"
@@ -435,6 +500,66 @@
                                 <td><span class="imc-badge"><%= imcText %></span></td>
                             </tr>
                         </table>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <span>Historique des Consultations</span>
+                        <span><%= (consultations != null) ? consultations.size() : 0 %></span>
+                    </div>
+                    <div class="card-body">
+                        <% if (consultations == null || consultations.isEmpty()) { %>
+                            <p style="color: var(--texte-gris); padding: 10px 4px; font-size: 0.9rem;">
+                                Aucune consultation enregistrée pour ce patient.
+                            </p>
+                        <% } else { %>
+                            <div style="overflow-x: auto;">
+                                <table class="history-table">
+                                    <thead>
+                                        <tr>
+                                            <th>#</th>
+                                            <th>Date &amp; heure</th>
+                                            <th>Motif &amp; Diagnostique</th>
+                                            <th>Médecin / Établissement</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <% for (Consultation cItem : consultations) { %>
+                                            <tr>
+                                                <td><span class="badge-id">#<%= cItem.getId() %></span></td>
+                                                <td><%= cItem.getDateHeure() != null ? cItem.getDateHeure() : "-" %></td>
+                                                <td>
+                                                    <strong><%= cItem.getMotif() != null ? cItem.getMotif() : "-" %></strong>
+                                                    <% if (cItem.getDiagnostique() != null && !cItem.getDiagnostique().trim().isEmpty()) { %>
+                                                        <div style="color: var(--texte-gris); font-size: 0.84rem; margin-top: 3px;">
+                                                            Diag. : <%= cItem.getDiagnostique() %>
+                                                        </div>
+                                                    <% } %>
+                                                </td>
+                                                <td>
+                                                    <% if (cItem.getMedecin() != null) { %>
+                                                        <div>Dr <%= cItem.getMedecin().getNom() %> <%= cItem.getMedecin().getPrenom() %></div>
+                                                    <% } %>
+                                                    <% if (cItem.getEtablissement() != null) { %>
+                                                        <div style="color: var(--texte-gris); font-size: 0.83rem;"><%= cItem.getEtablissement().getNom() %></div>
+                                                    <% } %>
+                                                </td>
+                                                <td style="white-space: nowrap;">
+                                                    <a href="<%= ctx %>/consultations/fiche?id=<%= cItem.getId() %>" class="mini-link">Fiche</a>
+                                                    <% if (cItem.getOrdonnance() != null) { %>
+                                                        <a href="<%= ctx %>/ordonnances/fiche?id=<%= cItem.getOrdonnance().getId() %>" class="mini-link mini-link-ord">Ordonnance</a>
+                                                    <% } else { %>
+                                                        <a href="<%= ctx %>/ordonnances/nouveau?consultationId=<%= cItem.getId() %>" class="mini-link mini-link-ord">+ Ord.</a>
+                                                    <% } %>
+                                                </td>
+                                            </tr>
+                                        <% } %>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <% } %>
                     </div>
                 </div>
             </div>

@@ -1,6 +1,7 @@
 package app.controller;
 
 import app.model.Patient;
+import app.model.Consultation;
 import app.services.PatientService;
 import app.services.QRCode;
 import app.services.RabbitMQProducerService;
@@ -82,10 +83,12 @@ public class PatientController {
     @UrlMapping("/patients/fiche")
     @Autorisation("ADMIN")
     public ModelAndView fiche(int id) throws Exception {
+        List<Consultation> consultations = patientService.findConsultationsByPatientId(id);
         ModelAndView mv = new ModelAndView();
         mv.setUrl("patient/fiche");
         mv.setAttribute("patient", patientService.findPatientById(id));
         mv.setAttribute("qrcode", url_qrcode);
+        mv.setAttribute("consultations", consultations);
         return mv;
     }
 
@@ -105,14 +108,14 @@ public class PatientController {
         return mv;
     }
 
-    // Pour récupérer la liste des patients en JSON
+    // Pour recuperer la liste des patients en JSON
     @UrlMapping(value = "/api/patients", method = "GET")
     @RestAPI
     public List<Patient> findAll() throws Exception {
         return patientService.findAllPatients();
     }
 
-    // Récupérer un seul patient en JSON (pour le serveur PHP)
+    // Recuperer un seul patient en JSON (pour le serveur PHP)
     @UrlMapping(value = "/api/patients/detail", method = "GET")
     @RestAPI
     public Patient findByIdApi(int id) throws Exception {

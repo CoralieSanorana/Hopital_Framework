@@ -33,7 +33,6 @@ public class RabbitMQProducerService {
             // S'assure que la queue existe (durable = true)
             channel.queueDeclare(QUEUE_NAME, true, false, false, null);
 
-            // Format exact demandé dans vos notes
             String message = "Patient id: " + patientId + " est cree";
 
             // Envoi du message persistant dans la queue

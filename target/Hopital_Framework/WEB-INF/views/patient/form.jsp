@@ -94,6 +94,7 @@
 
         input[type="text"],
         input[type="date"],
+        input[type="number"],
         select,
         textarea {
             width: 100%;
