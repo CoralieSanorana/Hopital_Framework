@@ -207,6 +207,7 @@
     </style>
 </head>
 <body>
+<jsp:include page="/WEB-INF/views/common/navbar.jsp" />
 <div class="container">
     <div class="header-bar">
         <div class="title-group">

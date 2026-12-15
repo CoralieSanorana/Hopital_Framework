@@ -187,6 +187,7 @@
     </style>
 </head>
 <body>
+<jsp:include page="/WEB-INF/views/common/navbar.jsp" />
 <div class="container">
     <div class="card">
         <div class="card-header">
