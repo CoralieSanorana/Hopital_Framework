@@ -25,4 +25,10 @@ public interface OrdonnanceRepository extends JpaRepository<Ordonnance, Integer>
        "LEFT JOIN FETCH d.medicament " +
        "WHERE o.id = :id")
     Ordonnance findByIdWithDetails(@Param("id") Integer id);
+    
+    @Query("SELECT DISTINCT o FROM Ordonnance o " +
+       "LEFT JOIN FETCH o.details d " +
+       "LEFT JOIN FETCH d.medicament " +
+       "WHERE o.id = :id")
+    Ordonnance findByIdWithDetailsOnly(@Param("id") Integer id);
 }

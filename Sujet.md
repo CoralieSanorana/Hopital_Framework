@@ -40,3 +40,22 @@ Table `patient`{id, nom, prenom, date_naissance, lieu_naissance, adresse, tel}
 - Une consultation -> paramettre, diagnostique, ordonnance
 - Dans une ordonnance: pour chaque medicament affiche la prequence de prise, et durree de la prise
 - Et dans fiche Patient, on affiche ses consultations avec paramettre, diagnostique, ordonance
+
+```sql
+select pt.matricule, pt.nom, pt.prenom, c.id,
+c.patient_id, c.medecin_id, c.etablissement_id,
+c.motif, c.diagnostique, c.date_heure,
+pa.temperature, pa.tension, pa.tension,
+pa.battement_coeur, m.matricule, m.nom, m.prenom,
+m.email, e.nom, o.date_heure, o.remarques, me.nom,
+dto.frequence, dto.duree, dto.unite_duree
+from consultation c
+join patient pt on c.patient_id = pt.id
+join medecin m on m.id = c.medecin_id
+join etablissement_medical e on e.id = c.etablissement_id
+join parametre pa on pa.consultation_id = c.id
+join ordonnance o on c.id = o.consultation_id
+join detail_ordonnance dto on o.id = dto.ordonnance_id
+join medicament me on me.id = dto.medicament_id
+order by c.date_heure desc;
+```

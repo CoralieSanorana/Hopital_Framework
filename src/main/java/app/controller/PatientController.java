@@ -11,6 +11,7 @@ import main.com.annotation.*;
 import main.com.model.ModelAndView;
 
 import java.util.List;
+import java.util.Map;
 
 @Controller
 public class PatientController {
@@ -115,10 +116,10 @@ public class PatientController {
         return patientService.findAllPatients();
     }
 
-    // Recuperer un seul patient en JSON (pour le serveur PHP)
+    // Recuperer un patient avec ses consultations, parametres et ordonnances detaillees (pour PHP)
     @UrlMapping(value = "/api/patients/detail", method = "GET")
     @RestAPI
-    public Patient findByIdApi(int id) throws Exception {
-        return patientService.findPatientById(id);
+    public Map<String, Object> findDetailPatientApi(int id) throws Exception {
+        return patientService.findDetailPatient(id);
     }
 }

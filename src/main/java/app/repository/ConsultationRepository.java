@@ -33,4 +33,13 @@ public interface ConsultationRepository extends JpaRepository<Consultation, Inte
        "WHERE c.patient.id = :patientId " +
        "ORDER BY c.dateHeure DESC")
     List<Consultation> findByPatientIdWithDetails(@Param("patientId") Integer patientId);
+
+    @Query("SELECT DISTINCT c FROM Consultation c " +
+       "JOIN FETCH c.medecin " +
+       "JOIN FETCH c.etablissement " +
+       "LEFT JOIN FETCH c.parametre " +
+       "LEFT JOIN FETCH c.ordonnance " +
+       "WHERE c.patient.id = :patientId " +
+       "ORDER BY c.dateHeure DESC")
+    List<Consultation> findByPatientIdWithFullDetails(@Param("patientId") Integer patientId);
 }
